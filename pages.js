@@ -153,7 +153,7 @@ const PAGE_CONTENT = {
           </div>
 
           <div class="team-card reveal reveal-delay-3">
-            <div class="team-card-photo" style="background-image:url('images/soumyanil.jpg')"></div>
+            <div class="team-card-photo" style="background-image:url('images/shoumyanil.jpg')"></div>
             <div class="team-card-overlay-details">
               <div class="team-card-name">Soumyanil Biswas</div>
               <div class="team-card-role">Frontend & Creative Director</div>
