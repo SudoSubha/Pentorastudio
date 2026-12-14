@@ -204,6 +204,19 @@ const PAGE_CONTENT = {
             </div>
           </div>
 
+          <div class="team-card reveal reveal-delay-4">
+            <div class="team-card-photo" style="background-image:url('images/aniket.jpg')"></div>
+            <div class="team-card-overlay-details">
+              <div class="team-card-name">Aniket Pal</div>
+              <div class="team-card-role">Developer</div>
+              <div class="team-card-skills">
+                <span class="skill-pill">React</span>
+                <span class="skill-pill">UI/UX</span>
+              </div>
+              <p class="team-card-bio">Building clean and reliable digital experiences.</p>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
