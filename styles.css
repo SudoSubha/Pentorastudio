@@ -3,21 +3,26 @@
    Design System & Global Styles
    ============================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Inter:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Special+Elite&display=swap');
 
-/* === Design Tokens === */
+/* === Design Tokens (Strict Monochrome Tactile Noir) === */
 :root {
-  --color-bg:           #0a0a0a;
-  --color-surface:      #111111;
-  --color-border:       #1e1e1e;
-  --color-text-primary: #f0ede6;
-  --color-text-muted:   #6b6b6b;
-  --color-accent:       #d4c5a9;
-  --color-accent-hot:   #e8d5b0;
-  --color-white:        #ffffff;
+  --color-bg:           #070708;
+  --color-surface:      #121316;
+  --color-manila:       #EAE6DF;
+  --color-slate:        #262629;
+  --color-border:       rgba(255, 255, 255, 0.18);
+  --color-text-primary: #F4F4F5;
+  --color-text-muted:   #8E8D8A;
+  --color-accent:       #F4F4F5;
+  --color-accent-hot:   #F4F4F5;
+  --color-stamp:        #0D0D0F;
+  --color-white:        #F4F4F5;
 
-  --font-display: 'Playfair Display', Georgia, serif;
-  --font-sans:    'Inter', system-ui, sans-serif;
+  --font-display:    'Playfair Display', Georgia, serif;
+  --font-typewriter: 'Special Elite', 'JetBrains Mono', monospace;
+  --font-mono:       'JetBrains Mono', 'IBM Plex Mono', monospace;
+  --font-sans:       'JetBrains Mono', system-ui, sans-serif;
 
   --text-hero:    clamp(64px, 10vw, 160px);
   --text-h1:      clamp(48px, 6vw, 96px);
@@ -35,7 +40,9 @@
   --space-xl:  96px;
   --space-2xl: 160px;
 
-  --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition: all 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+  --mouse-x: 50vw;
+  --mouse-y: 50vh;
 }
 
 /* === Reset & Base === */
@@ -1485,4 +1492,228 @@ button, input, select, textarea {
   .filter-strip {
     flex-wrap: wrap;
   }
+}
+
+
+/* === Tactile Noir Overlays & Interactions === */
+.noir-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9990;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.noir-blinds {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: repeating-linear-gradient(
+    -35deg,
+    rgba(7, 7, 8, 0.35) 0px,
+    rgba(7, 7, 8, 0.35) 28px,
+    transparent 28px,
+    transparent 76px
+  );
+}
+
+.noir-flashlight {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  mix-blend-mode: soft-light;
+  background: radial-gradient(
+    440px circle at var(--mouse-x) var(--mouse-y),
+    rgba(244, 244, 245, 0.14),
+    transparent 70%
+  );
+}
+
+.service-card {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.eyebrow,
+.team-role,
+.team-card-role {
+  font-family: var(--font-typewriter);
+  letter-spacing: 0.12em;
+}
+
+.team-preview-card:hover .team-card-photo,
+.team-card:hover .team-card-photo {
+  filter: grayscale(100%) invert(1) contrast(1.4);
+  transform: scale(1.03);
+}
+
+.team-preview-card.is-dragging,
+.team-card.is-dragging {
+  transform: rotate(-2deg) scale(1.02);
+  z-index: 20;
+  cursor: grabbing;
+}
+
+
+/* === Evidence Board Services Teaser ("Every Service Your Brand Needs.") === */
+.services-teaser-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  padding: 36px;
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  background: rgba(18, 19, 22, 0.65);
+  position: relative;
+}
+
+.services-teaser-list .service-row {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 36px 26px 26px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #121316;
+  color: #F4F4F5;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.35s ease;
+}
+
+.services-teaser-list .service-row:nth-child(odd) {
+  background: #EAE6DF;
+  color: #070708;
+  border-color: rgba(7, 7, 8, 0.2);
+  transform: rotate(-1.2deg);
+}
+
+.services-teaser-list .service-row:nth-child(odd) .service-name,
+.services-teaser-list .service-row:nth-child(odd) .service-desc,
+.services-teaser-list .service-row:nth-child(odd) .service-index,
+.services-teaser-list .service-row:nth-child(odd) .service-arrow {
+  color: #070708;
+}
+
+.services-teaser-list .service-row:nth-child(even) {
+  transform: rotate(1.1deg);
+}
+
+.services-teaser-list .service-row::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #F4F4F5, #3a3a3e 65%, #070708);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.65);
+}
+
+.services-teaser-list .service-row:hover {
+  transform: rotate(0deg) translateY(-4px);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.75);
+  z-index: 5;
+}
+
+.services-teaser-list .service-index {
+  font-family: var(--font-typewriter);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  opacity: 0.75;
+}
+
+.services-teaser-list .service-index::before {
+  content: 'EXHIBIT #';
+}
+
+.services-teaser-list .service-name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.services-teaser-list .service-desc {
+  font-family: var(--font-typewriter);
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+.services-teaser-list .service-arrow {
+  margin-top: auto;
+  align-self: flex-end;
+  font-family: var(--font-mono);
+  font-size: 16px;
+}
+
+@media (max-width: 768px) {
+  .services-teaser-list {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+  .services-teaser-list .service-row:nth-child(odd),
+  .services-teaser-list .service-row:nth-child(even) {
+    transform: none;
+  }
+}
+
+
+/* === Toggleable Film Noir Torchlight Overlay === */
+:root {
+  --torch-x: 50vw;
+  --torch-y: 50vh;
+  --torch-radius: 240px;
+}
+
+.torch-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(
+    circle var(--torch-radius) at var(--torch-x) var(--torch-y),
+    transparent 0%,
+    rgba(4, 4, 5, 0.25) 45%,
+    rgba(4, 4, 5, 0.72) 72%,
+    rgba(4, 4, 5, 0.94) 100%
+  );
+}
+
+.torch-overlay.is-active {
+  opacity: 1;
+}
+
+.torch-toggle {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 9999;
+  padding: 8px 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: #F4F4F5;
+  background: rgba(12, 12, 14, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.torch-toggle:hover,
+.torch-toggle[aria-pressed="true"] {
+  background: #EAE6DF;
+  color: #070708;
+  border-color: #EAE6DF;
+}
+
+.torch-clue {
+  clip-path: circle(calc(var(--torch-radius) * 0.72) at var(--torch-x) var(--torch-y));
 }

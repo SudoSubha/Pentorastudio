@@ -203,3 +203,84 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 });
+
+
+// === Tactile Noir: Cursor Flashlight & Draggable Cards ===
+(function initTactileNoir() {
+  const root = document.documentElement;
+  window.addEventListener('mousemove', (e) => {
+    root.style.setProperty('--mouse-x', `${e.clientX}px`);
+    root.style.setProperty('--mouse-y', `${e.clientY}px`);
+  }, { passive: true });
+
+  document.addEventListener('mousedown', (e) => {
+    const card = e.target.closest('.team-preview-card, .team-card');
+    if (!card) return;
+    card.classList.add('is-dragging');
+    const onUp = () => {
+      card.classList.remove('is-dragging');
+      window.removeEventListener('mouseup', onUp);
+    };
+    window.addEventListener('mouseup', onUp);
+  });
+})();
+
+
+// === Toggleable Film Noir Torchlight (60fps lerp + F key + Shift+Scroll) ===
+(function initTorchlight() {
+  const overlay = document.getElementById('torch-overlay');
+  const toggleBtn = document.getElementById('torch-toggle');
+  if (!overlay || !toggleBtn) return;
+
+  const root = document.documentElement;
+  let active = false;
+  let targetX = window.innerWidth * 0.5;
+  let targetY = window.innerHeight * 0.5;
+  let currentX = targetX;
+  let currentY = targetY;
+  let radius = 240;
+
+  const setActive = (next) => {
+    active = next;
+    overlay.classList.toggle('is-active', active);
+    toggleBtn.setAttribute('aria-pressed', String(active));
+    toggleBtn.textContent = active ? '[ TORCH: ON ]' : '[ TORCH: OFF ]';
+  };
+
+  toggleBtn.addEventListener('click', () => setActive(!active));
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key.toLowerCase() === 'f' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      setActive(!active);
+    }
+  });
+
+  const updateTarget = (x, y) => {
+    targetX = x;
+    targetY = y;
+  };
+
+  window.addEventListener('mousemove', (e) => updateTarget(e.clientX, e.clientY), { passive: true });
+  window.addEventListener('touchmove', (e) => {
+    if (e.touches && e.touches[0]) {
+      updateTarget(e.touches[0].clientX, e.touches[0].clientY);
+    }
+  }, { passive: true });
+
+  window.addEventListener('wheel', (e) => {
+    if (!e.shiftKey || !active) return;
+    radius = Math.min(520, Math.max(100, radius - e.deltaY * 0.35));
+    root.style.setProperty('--torch-radius', `${radius}px`);
+  }, { passive: true });
+
+  const tick = () => {
+    currentX += (targetX - currentX) * 0.18;
+    currentY += (targetY - currentY) * 0.18;
+    root.style.setProperty('--torch-x', `${currentX.toFixed(1)}px`);
+    root.style.setProperty('--torch-y', `${currentY.toFixed(1)}px`);
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+})();
