@@ -108,7 +108,7 @@ const PAGE_CONTENT = {
   team: `
     <section class="page-hero">
       <div class="container">
-        <span class="eyebrow">5 friends, one mission</span>
+        <span class="eyebrow">6 friends, one mission</span>
         <h1 class="heading-h1">Meet the Team</h1>
       </div>
     </section>
