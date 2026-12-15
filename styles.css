@@ -498,7 +498,8 @@ button, input, select, textarea {
 
 .team-preview-card:hover {
   border-color: var(--color-accent);
-  transform: translateY(-4px);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
 
 /* Photo layer (default visible) */
@@ -517,7 +518,7 @@ button, input, select, textarea {
 
 .team-preview-card:hover .team-card-photo,
 .team-card:hover .team-card-photo {
-  transform: scale(1.04);
+  transform: scale(1.03);
 }
 
 .team-avatar-fallback {
@@ -812,7 +813,8 @@ button, input, select, textarea {
 
 .team-card:hover {
   border-color: var(--color-accent);
-  transform: translateY(-4px);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
 
 .team-card .team-card-photo {
