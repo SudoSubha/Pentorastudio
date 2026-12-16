@@ -226,34 +226,57 @@ document.addEventListener('DOMContentLoaded', () => {
 })();
 
 
-// === Toggleable Film Noir Torchlight (60fps lerp + F key + Shift+Scroll) ===
+// === Toggleable Film Noir Torchlight (starts ON; click hanging lamp to light room) ===
 (function initTorchlight() {
   const overlay = document.getElementById('torch-overlay');
-  const toggleBtn = document.getElementById('torch-toggle');
-  if (!overlay || !toggleBtn) return;
+  const intro = document.getElementById('torch-intro');
+  const introBtn = document.getElementById('torch-intro-btn');
+  if (!overlay) return;
 
   const root = document.documentElement;
-  let active = false;
+  let roomLit = false;
   let targetX = window.innerWidth * 0.5;
   let targetY = window.innerHeight * 0.5;
   let currentX = targetX;
   let currentY = targetY;
   let radius = 240;
 
-  const setActive = (next) => {
-    active = next;
-    overlay.classList.toggle('is-active', active);
-    toggleBtn.setAttribute('aria-pressed', String(active));
-    toggleBtn.textContent = active ? '[ TORCH: ON ]' : '[ TORCH: OFF ]';
+  // Torch effect is already ON when landing
+  root.style.setProperty('--torch-radius', `${radius}px`);
+  overlay.classList.add('is-active');
+
+  const turnOnRoomLamp = () => {
+    if (roomLit) return;
+    roomLit = true;
+    const bulb = introBtn ? introBtn.querySelector('path:last-of-type') : null;
+    if (typeof gsap !== 'undefined') {
+      const tl = gsap.timeline({
+        onComplete: () => {
+          overlay.classList.remove('is-active');
+          if (intro) intro.classList.add('is-hidden');
+        }
+      });
+      if (bulb) tl.set(bulb, { fill: '#EAE6DF' });
+      tl.to(overlay, { opacity: 0.25, duration: 0.06 })
+        .to(overlay, { opacity: 0.95, duration: 0.06 })
+        .to(overlay, { opacity: 0.15, duration: 0.08 })
+        .to(overlay, { opacity: 0.85, duration: 0.06 })
+        .to(overlay, { opacity: 0, duration: 0.22, ease: 'power2.out' });
+    } else {
+      overlay.classList.remove('is-active');
+      if (intro) intro.classList.add('is-hidden');
+    }
   };
 
-  toggleBtn.addEventListener('click', () => setActive(!active));
+  if (introBtn) {
+    introBtn.addEventListener('click', turnOnRoomLamp);
+  }
 
   window.addEventListener('keydown', (e) => {
     if (e.key.toLowerCase() === 'f' && !e.metaKey && !e.ctrlKey && !e.altKey) {
       const tag = (e.target && e.target.tagName) || '';
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-      setActive(!active);
+      turnOnRoomLamp();
     }
   });
 
@@ -284,3 +307,27 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   requestAnimationFrame(tick);
 })();
+
+
+// === GSAP ScrollTrigger Choreography ===
+(function initMotionUpgrade() {
+  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.from('.services-teaser-list .service-row', {
+      y: 28,
+      opacity: 0,
+      duration: 0.7,
+      stagger: 0.1,
+      ease: 'power3.out',
+      clearProps: 'transform,opacity',
+      scrollTrigger: {
+        trigger: '.services-teaser-list',
+        start: 'top 82%',
+        once: true
+      }
+    });
+  }
+})();
+
+
+

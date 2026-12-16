@@ -17,8 +17,19 @@
   <div class="noir-grain" aria-hidden="true"></div>
   <div class="noir-blinds" aria-hidden="true"></div>
   <div class="noir-flashlight" id="noir-flashlight" aria-hidden="true"></div>
-  <div class="torch-overlay" id="torch-overlay" aria-hidden="true"></div>
-  <button class="torch-toggle" id="torch-toggle" type="button" aria-pressed="false">[ TORCH: OFF ]</button>
+  <div class="torch-overlay is-active" id="torch-overlay" aria-hidden="true"></div>
+  <div class="torch-intro" id="torch-intro">
+    <button class="torch-intro-btn torch-lamp-btn" id="torch-intro-btn" type="button" aria-label="Turn on storeroom lamp">
+      <div class="lamp-cone" aria-hidden="true"></div>
+      <svg class="storeroom-lamp" viewBox="0 0 180 220" width="180" height="220" aria-hidden="true">
+        <line x1="90" y1="0" x2="90" y2="124" stroke="#52525b" stroke-width="2"/>
+        <rect x="84" y="124" width="12" height="12" fill="#18181b" stroke="#52525b" stroke-width="1"/>
+        <path d="M78 136 L102 136 L138 178 L42 178 Z" fill="#121316" stroke="#8E8D8A" stroke-width="1.2"/>
+        <line x1="42" y1="178" x2="138" y2="178" stroke="#F4F4F5" stroke-width="1" stroke-opacity="0.35"/>
+        <path d="M82 178 A8 8 0 0 0 98 178 Z" fill="#1c1c1f" stroke="#3f3f46" stroke-width="1"/>
+      </svg>
+    </button>
+  </div>
 
   <!-- Custom Cursor -->
   <div class="cursor" id="cursor"></div>
@@ -270,6 +281,9 @@
     </div>
   </footer>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="pages.js"></script>
   <script src="app.js"></script>
 </body>
