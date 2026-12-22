@@ -15,7 +15,8 @@
 
   <!-- Tactile Noir Overlays: Film Grain, Venetian Blinds, Cursor Flashlight -->
   <div class="noir-grain" aria-hidden="true"></div>
-  <div class="noir-blinds" aria-hidden="true"></div>
+  <div class="noir-blinds" id="noir-blinds" aria-hidden="true"></div>
+  <button class="blinds-toggle" id="blinds-toggle" type="button" aria-pressed="true">BLINDS: ON</button>
   <div class="noir-flashlight" id="noir-flashlight" aria-hidden="true"></div>
   <div class="torch-overlay is-active" id="torch-overlay" aria-hidden="true"></div>
   <div class="torch-intro" id="torch-intro">
@@ -107,30 +108,93 @@
       <div class="container">
         <span class="eyebrow">what we do</span>
         <h2 class="heading-h2">Every Service Your Brand Needs.</h2>
-        <div class="services-teaser-list">
-          <div class="service-row" data-page="services">
-            <span class="service-index">01</span>
-            <span class="service-name">Full-Stack Web Development</span>
-            <span class="service-desc">End-to-end web solutions from frontend to deployment</span>
-            <span class="service-arrow">→</span>
+        <div class="service-tabs-bar" role="tablist" aria-label="Services">
+          <button class="service-tab is-active" type="button" role="tab" aria-selected="true" data-service-tab="0">01. FULL-STACK WEB</button>
+          <button class="service-tab" type="button" role="tab" aria-selected="false" data-service-tab="1">02. GRAPHIC DESIGN</button>
+          <button class="service-tab" type="button" role="tab" aria-selected="false" data-service-tab="2">03. PHOTOGRAPHY</button>
+          <button class="service-tab" type="button" role="tab" aria-selected="false" data-service-tab="3">04. DIGITAL MARKETING</button>
+          <button class="service-tab" type="button" role="tab" aria-selected="false" data-service-tab="4">05. VIDEO EDITING</button>
+        </div>
+        <div class="service-tab-panels">
+          <div class="service-tab-panel is-active" data-service-panel="0">
+            <div class="services-teaser-list">
+              <div class="service-row" data-page="services">
+                <span class="service-index">01</span>
+                <span class="service-name">Pentora Studio Platform</span>
+                <span class="service-desc">Interactive Film Noir agency showcase with custom lighting &amp; SPA routing</span>
+                <span class="service-arrow">→</span>
+              </div>
+              <div class="service-row" data-page="services">
+                <span class="service-index">02</span>
+                <span class="service-name">Sobarr E-Commerce</span>
+                <span class="service-desc">Full-stack storefront with real-time inventory &amp; checkout API</span>
+                <span class="service-arrow">→</span>
+              </div>
+            </div>
           </div>
-          <div class="service-row" data-page="services">
-            <span class="service-index">02</span>
-            <span class="service-name">Graphic Design & Poster Making</span>
-            <span class="service-desc">Visual identities that demand attention</span>
-            <span class="service-arrow">→</span>
+          <div class="service-tab-panel" data-service-panel="1">
+            <div class="services-teaser-list">
+              <div class="service-row" data-page="services">
+                <span class="service-index">01</span>
+                <span class="service-name">Noir Brand Identity</span>
+                <span class="service-desc">Editorial typography, monochrome poster series &amp; print guidelines</span>
+                <span class="service-arrow">→</span>
+              </div>
+              <div class="service-row" data-page="services">
+                <span class="service-index">02</span>
+                <span class="service-name">Campaign Key Visuals</span>
+                <span class="service-desc">High-contrast social &amp; event poster suite for product launches</span>
+                <span class="service-arrow">→</span>
+              </div>
+            </div>
           </div>
-          <div class="service-row" data-page="services">
-            <span class="service-index">03</span>
-            <span class="service-name">Photography & Visual Production</span>
-            <span class="service-desc">Capturing moments with cinematic precision</span>
-            <span class="service-arrow">→</span>
+          <div class="service-tab-panel" data-service-panel="2">
+            <div class="services-teaser-list">
+              <div class="service-row" data-page="services">
+                <span class="service-index">01</span>
+                <span class="service-name">Monochrome Studio Portraits</span>
+                <span class="service-desc">High-contrast executive &amp; team portrait series with uniform framing</span>
+                <span class="service-arrow">→</span>
+              </div>
+              <div class="service-row" data-page="services">
+                <span class="service-index">02</span>
+                <span class="service-name">Product Lookbook Shoot</span>
+                <span class="service-desc">Cinematic studio lighting &amp; editorial retouching for brand catalogs</span>
+                <span class="service-arrow">→</span>
+              </div>
+            </div>
           </div>
-          <div class="service-row" data-page="services">
-            <span class="service-index">04</span>
-            <span class="service-name">Digital Marketing & Strategy</span>
-            <span class="service-desc">Data-driven growth, measurable results</span>
-            <span class="service-arrow">→</span>
+          <div class="service-tab-panel" data-service-panel="3">
+            <div class="services-teaser-list">
+              <div class="service-row" data-page="services">
+                <span class="service-index">01</span>
+                <span class="service-name">Launch Growth Funnel</span>
+                <span class="service-desc">Data-driven acquisition campaign with conversion tracking &amp; SEO</span>
+                <span class="service-arrow">→</span>
+              </div>
+              <div class="service-row" data-page="services">
+                <span class="service-index">02</span>
+                <span class="service-name">Retention &amp; Analytics</span>
+                <span class="service-desc">Performance audits, A/B testing &amp; measurable ROI scaling</span>
+                <span class="service-arrow">→</span>
+              </div>
+            </div>
+          </div>
+          <div class="service-tab-panel" data-service-panel="4">
+            <div class="services-teaser-list">
+              <div class="service-row" data-page="services">
+                <span class="service-index">01</span>
+                <span class="service-name">Brand Showreel &amp; Cuts</span>
+                <span class="service-desc">Rhythmic pacing, sound design &amp; monochrome color grading</span>
+                <span class="service-arrow">→</span>
+              </div>
+              <div class="service-row" data-page="services">
+                <span class="service-index">02</span>
+                <span class="service-name">Commercial &amp; Reels Edit</span>
+                <span class="service-desc">High-retention short-form &amp; launch film post-production</span>
+                <span class="service-arrow">→</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>

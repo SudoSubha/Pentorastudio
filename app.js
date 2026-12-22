@@ -331,3 +331,37 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
+
+
+// === Toggleable Venetian Blinds ===
+(function initBlindsToggle() {
+  const blinds = document.getElementById('noir-blinds');
+  const btn = document.getElementById('blinds-toggle');
+  if (!blinds || !btn) return;
+
+  let on = true;
+  btn.addEventListener('click', () => {
+    on = !on;
+    blinds.classList.toggle('is-off', !on);
+    btn.setAttribute('aria-pressed', String(on));
+    btn.textContent = on ? 'BLINDS: ON' : 'BLINDS: OFF';
+  });
+})();
+
+
+// === Service Tabs Switching (Event Delegation) ===
+(function initServiceTabs() {
+  document.addEventListener('click', (e) => {
+    const tab = e.target.closest('[data-service-tab]');
+    if (!tab) return;
+    const idx = tab.getAttribute('data-service-tab');
+    document.querySelectorAll('[data-service-tab]').forEach((t) => {
+      const active = t.getAttribute('data-service-tab') === idx;
+      t.classList.toggle('is-active', active);
+      t.setAttribute('aria-selected', String(active));
+    });
+    document.querySelectorAll('[data-service-panel]').forEach((p) => {
+      p.classList.toggle('is-active', p.getAttribute('data-service-panel') === idx);
+    });
+  });
+})();

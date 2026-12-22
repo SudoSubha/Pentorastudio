@@ -1920,3 +1920,127 @@ button, input, select, textarea {
 .lamp-hint {
   animation: hintPulse 2.4s ease-in-out infinite;
 }
+
+.blinds-toggle {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 9998;
+  padding: 7px 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: rgba(244, 244, 245, 0.75);
+  background: rgba(12, 12, 14, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.blinds-toggle:hover {
+  background: rgba(18, 19, 22, 0.9);
+  color: #F4F4F5;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.noir-blinds.is-off {
+  opacity: 0;
+}
+
+
+/* === Film Noir Service Tabs & Built Websites Showcase === */
+.service-tabs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px;
+  margin-top: var(--space-md);
+  margin-bottom: var(--space-md);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #070708;
+}
+
+.service-tab {
+  flex: 1 1 auto;
+  padding: 12px 18px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: #8E8D8A;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.service-tab:hover {
+  color: #F4F4F5;
+}
+
+.service-tab.is-active {
+  background: #EAE6DF;
+  color: #070708;
+  font-weight: 500;
+}
+
+.service-tab-panel {
+  display: none;
+  margin-bottom: var(--space-md);
+}
+
+.service-tab-panel.is-active {
+  display: block;
+}
+
+.built-work-card {
+  padding: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #121316;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.built-work-tag {
+  font-family: var(--font-typewriter);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: #8E8D8A;
+}
+
+.built-work-title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  color: #F4F4F5;
+}
+
+.built-work-desc {
+  font-family: var(--font-typewriter);
+  font-size: 14px;
+  line-height: 1.6;
+  color: #8E8D8A;
+  max-width: 640px;
+}
+
+/* === Service-Specific Polaroid Illustrations === */
+[data-service-panel="0"] .service-row::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 110'%3E%3Crect x='30' y='18' width='180' height='74' rx='3' fill='none' stroke='%238E8D8A' stroke-width='1.2'/%3E%3Cline x1='30' y1='34' x2='210' y2='34' stroke='%238E8D8A' stroke-width='1'/%3E%3Cpath d='M75 56 L62 66 L75 76 M105 56 L118 66 L105 76 M94 52 L86 80' fill='none' stroke='%23F4F4F5' stroke-width='1.6'/%3E%3Cline x1='134' y1='58' x2='188' y2='58' stroke='%238E8D8A' stroke-width='1.5'/%3E%3Cline x1='134' y1='70' x2='172' y2='70' stroke='%238E8D8A' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+
+[data-service-panel="1"] .service-row::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 110'%3E%3Crect x='75' y='14' width='90' height='82' fill='none' stroke='%238E8D8A' stroke-width='1.2'/%3E%3Ccircle cx='120' cy='52' r='22' fill='none' stroke='%23F4F4F5' stroke-width='1.5'/%3E%3Cpolygon points='120,36 134,64 106,64' fill='none' stroke='%23EAE6DF' stroke-width='1.2'/%3E%3Cline x1='90' y1='82' x2='150' y2='82' stroke='%238E8D8A' stroke-width='1.2'/%3E%3C/svg%3E");
+}
+
+[data-service-panel="2"] .service-row::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 110'%3E%3Ccircle cx='120' cy='55' r='34' fill='none' stroke='%238E8D8A' stroke-width='1.2'/%3E%3Ccircle cx='120' cy='55' r='22' fill='none' stroke='%23F4F4F5' stroke-width='1.5'/%3E%3Ccircle cx='120' cy='55' r='8' fill='none' stroke='%23EAE6DF' stroke-width='1.2'/%3E%3Cpath d='M48 24 L62 24 M48 24 L48 38 M192 24 L178 24 M192 24 L192 38 M48 86 L62 86 M48 86 L48 72 M192 86 L178 86 M192 86 L192 72' stroke='%238E8D8A' stroke-width='1.2' fill='none'/%3E%3C/svg%3E");
+}
+
+[data-service-panel="3"] .service-row::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 110'%3E%3Cpolyline points='48,82 88,64 124,70 164,38 192,24' fill='none' stroke='%23F4F4F5' stroke-width='1.8'/%3E%3Ccircle cx='192' cy='24' r='4' fill='%23EAE6DF'/%3E%3Cline x1='48' y1='86' x2='196' y2='86' stroke='%238E8D8A' stroke-width='1'/%3E%3Cline x1='48' y1='20' x2='48' y2='86' stroke='%238E8D8A' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+[data-service-panel="4"] .service-row::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 110'%3E%3Crect x='46' y='22' width='148' height='66' rx='2' fill='none' stroke='%238E8D8A' stroke-width='1.2'/%3E%3Cpolygon points='110,42 110,68 136,55' fill='none' stroke='%23F4F4F5' stroke-width='1.6'/%3E%3Cline x1='46' y1='76' x2='194' y2='76' stroke='%238E8D8A' stroke-width='1'/%3E%3Cline x1='88' y1='72' x2='88' y2='80' stroke='%23EAE6DF' stroke-width='1.5'/%3E%3C/svg%3E");
+}
