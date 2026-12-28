@@ -2044,3 +2044,204 @@ button, input, select, textarea {
 .service-tab-panel[data-service-panel="4"] .services-teaser-list .service-row:nth-child(n)::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 110'%3E%3Crect x='46' y='22' width='148' height='66' rx='2' fill='none' stroke='%238E8D8A' stroke-width='1.2'/%3E%3Cpolygon points='110,42 110,68 136,55' fill='none' stroke='%23F4F4F5' stroke-width='1.6'/%3E%3Cline x1='46' y1='76' x2='194' y2='76' stroke='%238E8D8A' stroke-width='1'/%3E%3Cline x1='88' y1='72' x2='88' y2='80' stroke='%23EAE6DF' stroke-width='1.5'/%3E%3C/svg%3E");
 }
+
+
+/* ============================================
+   WARM SAGE EDITORIAL THEME (Reference Match)
+   ============================================ */
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --color-bg:           #DCE2C8;
+  --color-surface:      #E6EBD6;
+  --color-manila:       #E6EBD6;
+  --color-slate:        #D1D9BC;
+  --color-border:       rgba(38, 48, 34, 0.16);
+  --color-text-primary: #263022;
+  --color-text-muted:   #55624D;
+  --color-accent:       #2E3D28;
+  --color-accent-hot:   #678254;
+  --color-white:        #FFFFFF;
+
+  --font-display:    'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-typewriter: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono:       'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-sans:       'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+body {
+  background: #DCE2C8;
+  color: #263022;
+}
+
+.navbar {
+  background: rgba(220, 226, 200, 0.88);
+  border-bottom: 1px solid rgba(38, 48, 34, 0.12);
+}
+
+.nav-logo,
+.nav-links a {
+  color: #263022;
+}
+
+.btn {
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.btn-primary {
+  background: #2E3D28;
+  color: #F4F6EE;
+  border-color: #2E3D28;
+}
+
+.btn-primary:hover {
+  background: #1F2A1B;
+  color: #FFFFFF;
+  box-shadow: 0 8px 20px rgba(38, 48, 34, 0.18);
+}
+
+.btn-ghost {
+  border-color: rgba(38, 48, 34, 0.28);
+  color: #263022;
+}
+
+.btn-ghost:hover {
+  background: rgba(38, 48, 34, 0.08);
+  border-color: #263022;
+  color: #263022;
+}
+
+/* 3-Column Editorial Hero */
+.hero-editorial {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr 0.7fr;
+  align-items: center;
+  gap: 36px;
+  padding: 40px 0 20px;
+}
+
+.hero-side-title {
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 600;
+  line-height: 1.15;
+  color: #263022;
+  margin: 12px 0 14px;
+}
+
+.hero-mega-type {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(72px, 10.5vw, 152px);
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #678254;
+  text-align: center;
+  user-select: none;
+}
+
+.hero-col-right {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.hero-pillar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(38, 48, 34, 0.14);
+}
+
+.hero-pillar:last-child {
+  border-bottom: none;
+}
+
+.pillar-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(38, 48, 34, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #263022;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.pillar-text {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #263022;
+}
+
+/* Service Tabs & Cards in Sage Theme */
+.service-tabs-bar {
+  background: #D1D9BC;
+  border: 1px solid rgba(38, 48, 34, 0.16);
+  border-radius: 999px;
+  padding: 6px;
+}
+
+.service-tab {
+  color: #55624D;
+  border-radius: 999px;
+}
+
+.service-tab.is-active {
+  background: #2E3D28;
+  color: #F4F6EE;
+}
+
+.services-teaser-list {
+  background: rgba(230, 235, 214, 0.65);
+  border: 1px solid rgba(38, 48, 34, 0.14);
+  border-radius: 16px;
+}
+
+.services-teaser-list .service-row,
+.services-teaser-list .service-row:nth-child(odd) {
+  background: #E6EBD6;
+  color: #263022;
+  border: 1px solid rgba(38, 48, 34, 0.14);
+  border-radius: 12px;
+  transform: none;
+  box-shadow: 0 8px 24px rgba(38, 48, 34, 0.06);
+}
+
+.services-teaser-list .service-row::before {
+  display: none;
+}
+
+.services-teaser-list .service-name,
+.services-teaser-list .service-desc,
+.services-teaser-list .service-index,
+.services-teaser-list .service-arrow {
+  color: #263022;
+}
+
+.services-teaser-list .service-row::after {
+  background-color: #263022;
+  border-radius: 8px;
+}
+
+.team-preview-card:hover .team-card-photo,
+.team-card:hover .team-card-photo {
+  filter: grayscale(0%) contrast(1.02);
+}
+
+@media (max-width: 960px) {
+  .hero-editorial {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+  .hero-mega-type {
+    text-align: left;
+  }
+}
